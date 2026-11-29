@@ -44,7 +44,7 @@ Powered by Firebase (Firestore + anonymous auth) on the free Spark plan. The API
 
 ## Price concept
 
-**$29 one-time** ($19 founding offer for the first 50). First SOS check free. This demo is a prototype — it takes no payments and stores nothing except the comments above.
+**$29 one-time** ($19 founding offer for the first 50). First SOS check free. This demo is a prototype — it takes no payments. Comments live in Firebase. Your streak, mood, vault, and checklist stay in this browser so a refresh does not wipe the 30 days.
 
 ## How it's built
 
@@ -60,7 +60,7 @@ Open `index.html` in a browser, or visit the live demo linked above.
 
 ### Multiplatform upgrade (in progress)
 
-Expo (React Native) app for **web + iOS + Android** lives in `apps/mobile/` (email/password + guest auth, comments with `uid`). Firestore rules live in `firebase/`. Root `index.html` remains the GitHub Pages demo.
+Expo (React Native) app for **web + iOS + Android** lives in `apps/mobile/`. Today, Plan, SOS, Vault, and Checklist work without an account: progress is saved on the device, and the SOS check never leaves it. Email/password and guest auth are connected so comments can store a Firebase `uid`. The vault and streak are not uploaded yet. Firestore security rules live in `firebase/`. The static GitHub Pages demo at the repo root stays until an explicit cutover.
 
 ```bash
 cd apps/mobile

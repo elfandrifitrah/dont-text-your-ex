@@ -2,11 +2,16 @@ import { Link, router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { CrisisNote } from '@/components/CrisisNote';
 import Colors from '@/constants/Colors';
 import { useColorScheme } from '@/components/useColorScheme';
 import { authErrorMessage, continueAsGuest } from '@/src/lib/auth';
-import { CRISIS_COPY } from '@/src/lib/crisis';
 import { useAuth } from '@/src/providers/AuthProvider';
+
+function leaveAuth() {
+  if (router.canGoBack()) router.back();
+  else router.replace('/(tabs)');
+}
 
 export default function WelcomeScreen() {
   const c = Colors[useColorScheme()];
@@ -31,16 +36,17 @@ export default function WelcomeScreen() {
     <View style={[styles.wrap, { backgroundColor: c.background }]}>
       <Text style={[styles.brand, { color: c.accent }]}>Don't Text Your Ex</Text>
       <Text style={[styles.headline, { color: c.text }]}>
-        A 30-day no-contact coach. Save your streak across phone and web.
+        A 30-day no-contact coach. Your streak, vault, and checklist stay on this device.
       </Text>
       <Text style={[styles.body, { color: c.textMuted }]}>
-        Sign in to sync vault and streak later. Guests can post comments; upgrade
-        anytime to keep the same account id.
+        The 2am draft does not need an account. Sign in or continue as a guest when you want
+        comments tied to you. The vault is not uploaded yet.
       </Text>
 
       {!configured ? (
         <Text style={[styles.warn, { color: c.accentDeep }]}>
-          Firebase config missing. Check app.json extra / EXPO_PUBLIC_FIREBASE_*.
+          Firebase config missing. The coach still works on this device. Comments need
+          EXPO_PUBLIC_FIREBASE_* or app.json extra.
         </Text>
       ) : null}
 
@@ -50,19 +56,24 @@ export default function WelcomeScreen() {
         </Text>
       ) : null}
 
+      <Pressable
+        accessibilityRole="button"
+        style={[styles.primary, { backgroundColor: c.accent }]}
+        onPress={leaveAuth}
+      >
+        <Text style={styles.primaryLabel}>Continue on this device</Text>
+      </Pressable>
       <Link href="/(auth)/sign-in" asChild>
-        <Pressable style={[styles.primary, { backgroundColor: c.accent }]}>
-          <Text style={styles.primaryLabel}>Sign in</Text>
+        <Pressable style={[styles.secondary, { borderColor: c.line }]}>
+          <Text style={[styles.secondaryLabel, { color: c.text }]}>Sign in</Text>
         </Pressable>
       </Link>
       <Link href="/(auth)/sign-up" asChild>
-        <Pressable style={[styles.secondary, { borderColor: c.line }]}>
-          <Text style={[styles.secondaryLabel, { color: c.text }]}>
-            Create account
-          </Text>
+        <Pressable style={styles.guest}>
+          <Text style={[styles.guestLabel, { color: c.textMuted }]}>Create account</Text>
         </Pressable>
       </Link>
-      <Pressable style={styles.guest} onPress={onGuest} disabled={busy}>
+      <Pressable style={styles.guest} onPress={onGuest} disabled={busy || !configured}>
         {busy ? (
           <ActivityIndicator color={c.accent} />
         ) : (
@@ -83,7 +94,7 @@ export default function WelcomeScreen() {
         <Text style={[styles.warn, { color: c.accentDeep }]}>{status}</Text>
       ) : null}
 
-      <Text style={[styles.crisis, { color: c.crisis }]}>{CRISIS_COPY}</Text>
+      <CrisisNote />
     </View>
   );
 }
@@ -110,5 +121,4 @@ const styles = StyleSheet.create({
   secondaryLabel: { fontWeight: '600', fontSize: 16 },
   guest: { paddingVertical: 12, alignItems: 'center', minHeight: 44 },
   guestLabel: { fontSize: 15, fontWeight: '600' },
-  crisis: { marginTop: 20, fontSize: 11, lineHeight: 16 },
 });

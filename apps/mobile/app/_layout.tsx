@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/components/useColorScheme';
+import { ProgressProvider } from '@/src/lib/progress';
 import { AuthProvider } from '@/src/providers/AuthProvider';
 
 export { ErrorBoundary } from 'expo-router';
@@ -45,16 +46,18 @@ function RootLayoutNav() {
   const colorScheme = useColorScheme();
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-        <Stack.Screen
-          name="comments"
-          options={{ title: 'Feedback', presentation: 'modal' }}
-        />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'About' }} />
-      </Stack>
-    </ThemeProvider>
+    <ProgressProvider>
+      <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+        <Stack>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+          <Stack.Screen
+            name="comments"
+            options={{ title: 'Feedback', presentation: 'modal' }}
+          />
+          <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'About' }} />
+        </Stack>
+      </ThemeProvider>
+    </ProgressProvider>
   );
 }

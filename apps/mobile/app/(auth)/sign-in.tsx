@@ -112,6 +112,13 @@ export default function SignInScreen() {
           Guest? Upgrade to email
         </Text>
       </Link>
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)'))}
+        style={{ marginTop: 16 }}
+      >
+        <Text style={{ color: c.text, fontWeight: '700' }}>Back to today</Text>
+      </Pressable>
     </View>
   );
 }
